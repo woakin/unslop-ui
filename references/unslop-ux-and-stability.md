@@ -1,16 +1,16 @@
-# Phase 1B: UX, Layout Stability & System Consistency (9 Rules)
+# Phase 1B: UX, Layout Stability & System Consistency (13 Rules)
 
-Clean visuals fail if the underlying interaction structure, loading sequence, or component system is broken. Apply all 9 rules before entering Phase 2.
+Clean visuals fail if the underlying interaction structure, loading sequence, alignment, or component system is broken. Apply all 13 rules before entering Phase 2.
 
 ---
 
-## Interaction Architecture (Rules 12–14)
+## Interaction Architecture (Rules 18–22)
 
-### 12. Never Nest Modals
+### 18. Never Nest Modals
 - **Slop pattern:** Opening a modal on top of another modal (e.g., *New event* -> *Add guests* -> *Create group* -> *Discard this group?*), creating stacked backdrops and trapped focus.
 - **Fix:** Keep modal depth to a maximum of **1**. Resolve sub-tasks inline inside the single modal using a combobox, inline autocomplete with removable chips, collapsible section, or step transition within the same container. If a flow genuinely needs multiple rich views, make it a dedicated page or drawer instead of stacked dialogs.
 
-### 13. Make the Full Row Clickable
+### 19. Make the Full Row Clickable
 - **Slop pattern:** List items or cards where clicking the row does nothing and the user has to hunt for a tiny underlined `View` link on the far right.
 - **Fix:** Make the entire row the primary interactive target (`<a>`, `<button>`, or stretched-link pattern) with a clear hover/focus state across the whole row and a subtle trailing chevron (`>`) to signal navigation. Keep secondary actions accessible without breaking click semantics (avoid nesting `<button>` inside `<a>`).
 
@@ -34,7 +34,27 @@ Clean visuals fail if the underlying interaction structure, loading sequence, or
 }
 ```
 
-### 14. Study Real Apps
+### 20. Highlight Rows on Hover
+- **Slop pattern:** Interactive list or table rows (such as an appointments list with `>` chevrons) that give zero visual feedback when the pointer hovers over them, leaving users unsure whether a row is clickable or which row is targeted.
+- **Fix:** Apply a subtle, immediate hover and focus-visible background highlight across the full interactive row (for example, a light neutral surface tint with clean horizontal padding and subtle rounded corners, plus `cursor: pointer`).
+
+```css
+.interactive-row {
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.interactive-row:hover,
+.interactive-row:focus-within {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+```
+
+### 21. One Primary Button
+- **Slop pattern:** Styling multiple actions on the same screen or card as identical solid high-emphasis primary buttons (e.g., an invoice view where `Edit`, `Download`, `Duplicate`, and `Send invoice` are all solid black buttons competing equally for attention).
+- **Fix:** Allow **at most one** primary button per view or focal section for the single most important action (`Send invoice`). Demote all supporting actions (`Edit`, `Download`, `Duplicate`) to secondary, subtle-fill, or ghost button variants so visual hierarchy guides the user immediately.
+
+### 22. Study Real Apps
 - **Slop pattern:** Invented, unnatural element placement that ignores established user expectations (for example, showing `Total $64.00` at the top of a checkout screen above address and payment inputs, leaving the `Place order` button detached at the bottom).
 - **Fix:** Anchor layout and information placement to proven real-world app conventions:
   - **Checkout:** Place order summary / `Total` directly above the `Place order` button so users verify the final amount at the point of commitment.
@@ -44,20 +64,20 @@ Clean visuals fail if the underlying interaction structure, loading sequence, or
 
 ---
 
-## Layout Stability & Loading Polish (Rules 15–17)
+## Layout Stability & Alignment (Rules 23–27)
 
-### 15. No Layout Shift
+### 23. No Layout Shift
 - **Slop pattern:** Images, embeds, banners, or async badges load after first paint and push titles, prices, inputs, and buttons downward (Cumulative Layout Shift / CLS), causing misclicks.
 - **Fix:** Always reserve intrinsic dimensions before media loads:
   - Set explicit `width`/`height` attributes or CSS `aspect-ratio` (e.g., `aspect-ratio: 16 / 9`) on image containers.
   - Render a neutral placeholder box matching the exact final size while the asset loads.
   - Reserve fixed heights for async banners, error messages, or inline status indicators where layout stability matters.
 
-### 16. Use One Skeleton
+### 24. Use One Skeleton
 - **Slop pattern:** A loading view flashes through multiple inconsistent states before showing content (e.g., a 2x2 card grid skeleton -> a flash of *"No messages yet"* empty state -> a generic list of horizontal lines -> the actual avatar-and-message list).
 - **Fix:** Render **one single loading skeleton** whose geometry closely mirrors the final loaded layout (e.g., circular avatar + two stacked text bars + right-aligned timestamp stub), then swap directly into the real content. Never flash an empty state while `isLoading` is still true.
 
-### 17. Fix Your Scrollbar
+### 25. Fix Your Scrollbar
 - **Slop pattern:** Expanding a list or opening a long container triggers a thick default OS scrollbar with up/down arrows that shoves the entire container content left by 15–17px, breaking alignment.
 - **Fix:** Prevent horizontal shift and style scrollable containers cleanly:
   - Reserve gutter space with `scrollbar-gutter: stable;` where appropriate.
@@ -85,19 +105,27 @@ Clean visuals fail if the underlying interaction structure, loading sequence, or
 }
 ```
 
+### 26. Keep Every Page the Same Width
+- **Slop pattern:** Navigating across sibling pages or tabs (e.g., `Overview`, `Cards`, `Settings`) jumps between wildly different container widths, making headings, labels, and right-aligned values lurch horizontally on every tab switch.
+- **Fix:** Wrap sibling views and tab panels in a single shared page shell with a locked `max-width` and consistent horizontal padding (`padding-inline`) so the left and right content edges remain anchored across every view.
+
+### 27. Align Everything Exactly
+- **Slop pattern:** Forms, cards, and stacked sections where the heading, field labels, input borders, and submit button sit at slightly different horizontal offsets or inconsistent widths (drifting by 2px–12px across sibling elements).
+- **Fix:** Snap every heading, label, input edge, divider, and action button onto a single shared alignment axis. Use full-width (`width: 100%`) inputs inside a unified form column and remove stray per-element left/right margins or mismatched padding so vertical guide lines run cleanly from top to bottom.
+
 ---
 
-## System & Editing Discipline (Rules 18–20)
+## System & Editing Discipline (Rules 28–30)
 
-### 18. Use Fewer Font Sizes
+### 28. Use Fewer Font Sizes
 - **Slop pattern:** A single card or screen mixes 6–8 arbitrary font sizes (e.g., `66px`, `61px`, `47px`, `41px`, `34px`, `26px`, `22px`), destroying visual hierarchy and making the UI feel assembled by committee.
 - **Fix:** Constrain each component or screen to a tight, intentional scale of **3 to 4 distinct font sizes** (e.g., Title, Body/Primary Value, Secondary/Metadata). Create additional distinction with weight (`400` vs `500`/`600`) and color contrast (primary ink vs muted ink) instead of inventing more sizes.
 
-### 19. Reuse Components
+### 29. Reuse Components
 - **Slop pattern:** Representing the exact same interaction type with different controls on the same screen (e.g., a Notifications screen using a toggle switch for *Bookings*, a checkbox for *Cancellations*, a `Yes` dropdown for *Reviews*, and an `On / Off` segmented control for *Payouts*).
 - **Fix:** Pick one canonical component per interaction pattern and reuse it everywhere on the screen (e.g., four identical toggle switches for four binary notification settings). Consistency builds speed and trust.
 
-### 20. Critique It, Then Delete More
+### 30. Critique It, Then Delete More
 - **Slop pattern:** Stopping after the first cleanup pass while the screen still carries filler elements AI loves to generate:
   - Generic greeting banners (*"Welcome back, Sam. Here is what is happening today."*)
   - Decorative KPI summary cards sitting above a simple list (*128 Bookings*, *94% Occupancy*, *4.8 Rating*)

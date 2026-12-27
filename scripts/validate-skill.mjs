@@ -195,8 +195,8 @@ check(
 );
 
 const expectedCounts = {
-  './references/unslop-visual-and-copy.md': 11,
-  './references/unslop-ux-and-stability.md': 9,
+  './references/unslop-visual-and-copy.md': 17,
+  './references/unslop-ux-and-stability.md': 13,
   './references/craft-ergonomics-and-optics.md': 9,
   './references/craft-motion-and-feedback.md': 16
 };
@@ -222,9 +222,9 @@ for (const relPath of uniqueRefs) {
 }
 
 check(
-  totalRules === 45,
-  `Total catalog coverage verified (${totalRules} rules/details: 20 Unslop + 25 Craft)`,
-  `Expected 45 total rules/details, found ${totalRules}`
+  totalRules === 55,
+  `Total catalog coverage verified (${totalRules} rules/details: 30 Unslop + 25 Craft)`,
+  `Expected 55 total rules/details, found ${totalRules}`
 );
 
 // 4. Verify all relative markdown links in README.md resolve
@@ -239,9 +239,9 @@ if (fs.existsSync(readmePath)) {
     );
   }
 
-  // 5. Dogfooding check: no em-dashes in SKILL.md or README.md (Rule #10)
-  check(!skillContent.includes('—'), 'SKILL.md contains no em-dashes (Rule #10 dogfooding)', 'SKILL.md contains an em-dash (—)');
-  check(!readmeContent.includes('—'), 'README.md contains no em-dashes (Rule #10 dogfooding)', 'README.md contains an em-dash (—)');
+  // 5. Dogfooding check: no em-dashes in SKILL.md or README.md (Rule #15)
+  check(!skillContent.includes('—'), 'SKILL.md contains no em-dashes (Rule #15 dogfooding)', 'SKILL.md contains an em-dash (—)');
+  check(!readmeContent.includes('—'), 'README.md contains no em-dashes (Rule #15 dogfooding)', 'README.md contains an em-dash (—)');
 }
 
 console.log('-------------------------------------');
