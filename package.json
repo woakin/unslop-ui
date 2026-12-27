@@ -1,0 +1,21 @@
+{
+  "name": "unslop-ui",
+  "version": "1.0.0",
+  "description": "Two-phase UI refinement skill for AI agents: strip AI-generated visual & UX slop first, then apply optical precision and high-craft micro-interactions.",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-skill.mjs"
+  },
+  "keywords": [
+    "unslop",
+    "ui-design",
+    "ux-polish",
+    "micro-interactions",
+    "frontend-refactor",
+    "design-craft",
+    "ai-slop",
+    "agent-skill"
+  ],
+  "author": "Joaquin Gonzalez",
+  "license": "MIT"
+}
