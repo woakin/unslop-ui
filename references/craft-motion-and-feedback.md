@@ -45,7 +45,7 @@ Apply these details **selectively after Phase 1 (Unslop)** to give clean interfa
 ### 17. Staggered Entrance
 - **Problem:** All elements of a freshly loaded hero, modal, or onboarding card appear simultaneously as one stiff block.
 - **Fix:** Stagger child elements sequentially in reading order (media -> headline -> description -> CTA) with tight delays (`40ms–60ms` apart, subtle `6px–10px` upward travel + opacity fade). Keep total entrance duration under `400ms` so the UI never feels slow.
-- **When to skip:** Skip on repeat dashboard visits or high-frequency data tables where speed beats choreography.
+- **When to skip:** Skip on repeat dashboard visits, high-frequency data tables, or below-the-fold page sections on scroll (never hide scrolled content behind scroll-triggered fade-ins; see Phase 1 Rule #32 *Stop Fading Everything In*).
 
 ---
 

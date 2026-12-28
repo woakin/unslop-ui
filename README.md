@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![SKILL.md](https://img.shields.io/badge/standard-SKILL.md-blue)](https://agentskills.io)
-[![Version: 1.1.0](https://img.shields.io/badge/version-1.1.0-green.svg)](https://github.com/woakin/unslop-ui)
+[![Version: 1.2.0](https://img.shields.io/badge/version-1.2.0-green.svg)](https://github.com/woakin/unslop-ui)
 [![Agents](https://img.shields.io/badge/agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-purple.svg)](https://github.com/vercel-labs/skills)
 
 ```bash
@@ -22,13 +22,13 @@ Worse, trying to fix generic UI by sprinkling animations on top only creates **a
 **Unslop UI** enforces a strict **two-phase refinement pipeline**:
 
 ```text
-[Phase 1: UNSLOP (30 Rules)]   --->   [Second Cut]           --->   [Phase 2: CRAFT (25 Details)]
+[Phase 1: UNSLOP (40 Rules)]   --->   [Second Cut]           --->   [Phase 2: CRAFT (25 Details)]
 Strip visual clichés, extra           "Critique it, then            Apply optical precision and
 copy, broken UX, layout shift.        delete more."                 tactile micro-interactions
                                                                     only where components fit.
 ```
 
-1. **Phase 1 (Unslop: Subtract & Normalize):** Strip every AI cliché and structural flaw across 30 rules, then run a second deletion pass.
+1. **Phase 1 (Unslop: Subtract & Normalize):** Strip every AI cliché and structural flaw across 40 rules, then run a second deletion pass.
 2. **Phase 2 (Craft: Refine Selectively):** Only after the UI is clean, apply relevant optical precision (`concentric corners`, `tabular-nums`) and tactile interaction details (`safe triangle`, `hold to delete`, `origin-aware menus`, `optimistic updates`, `instant tooltips`) matched to real components, always respecting `prefers-reduced-motion`.
 
 ---
@@ -40,43 +40,53 @@ copy, broken UX, layout shift.        delete more."                 tactile micr
 
 ---
 
-## What Is Inside (55 Rules & Craft Details)
+## What Is Inside (65 Rules & Craft Details)
 
-### Phase 1: Unslop (30 Rules)
+### Phase 1: Unslop (40 Rules)
 
 **Visual Noise, Media & Copy** ([`references/unslop-visual-and-copy.md`](./references/unslop-visual-and-copy.md))
 1. No colored left borders
 2. No glows or gradients
-3. Use color only for meaning
-4. Use fewer borders
-5. Emoji are not icons
-6. Never use the sparkles icon
-7. Don't draw your photos
-8. No fake live dots
-9. No eyebrow labels
-10. Badges are for exceptions
-11. Delete extra text
-12. Write plain copy
-13. Delete AI words (*seamlessly*, *unlock*, *effortless*, *supercharge*, *elevate*, *cutting-edge*)
-14. Buttons name the action
-15. Avoid unusual characters (`¶`, `§`, em-dashes, ornamental quotes/ellipses)
-16. Don't invent numbers
-17. Write dates and numbers one way
+3. No grid backgrounds
+4. Use color only for meaning
+5. Use fewer borders
+6. Emoji are not icons
+7. Never use the sparkles icon
+8. No arrows on buttons
+9. Don't draw your photos
+10. No fake live dots
+11. No eyebrow labels
+12. Badges are for exceptions
+13. Delete extra text
+14. Write plain copy
+15. Delete AI words (*seamlessly*, *unlock*, *effortless*, *supercharge*, *elevate*, *cutting-edge*)
+16. Use words customers know
+17. Buttons name the action
+18. Say what went wrong (never *"Oops! Something went wrong"*)
+19. Avoid unusual characters (`¶`, `§`, em-dashes, ornamental quotes/ellipses)
+20. Number only real steps
+21. Don't invent numbers
+22. Write dates and numbers one way
+23. Line up your numbers (right-aligned columns)
 
 **UX, Layout Stability & System Consistency** ([`references/unslop-ux-and-stability.md`](./references/unslop-ux-and-stability.md))
-18. Never nest modals
-19. Make the full row clickable
-20. Highlight rows on hover
-21. One primary button
-22. Study real apps
-23. No layout shift (CLS)
-24. Use one skeleton (matching final geometry, no empty-state flashes)
-25. Fix your scrollbar (`scrollbar-gutter`, thin unobtrusive styling)
-26. Keep every page the same width
-27. Align everything exactly
-28. Use fewer font sizes (tight 3–4 size scale)
-29. Reuse components
-30. Critique it, then delete more
+24. Never nest modals
+25. Make the full row clickable
+26. Highlight rows on hover
+27. One primary button
+28. No toast for the obvious
+29. Study real apps
+30. No layout shift (CLS)
+31. Use one skeleton (matching final geometry, no empty-state flashes)
+32. Stop fading everything in (no scroll-triggered fade-in delays)
+33. Fix your scrollbar (`scrollbar-gutter`, thin unobtrusive styling)
+34. Keep every page the same width
+35. Align everything exactly
+36. Match nested corners
+37. Use fewer font sizes (tight 3–4 size scale)
+38. Reuse components
+39. Make it feel like one app
+40. Critique it, then delete more
 
 ### Phase 2: UI Craft (25 Details)
 
@@ -179,7 +189,7 @@ npm test
 
 This skill synthesizes and structures visual UI design guidance originally demonstrated by:
 
-- **[@gkurttech](https://x.com/gkurttech)**: *How to unslop your UI* ([Part 1](https://x.com/gkurttech/status/2136014514784989589), [Part 2](https://x.com/gkurttech/status/2136422260567314558) & [Part 3](https://x.com/gkurttech/status/2137095387035128179))
+- **[@gkurttech](https://x.com/gkurttech)**: *How to unslop your UI* ([Part 1](https://x.com/gkurttech/status/2136014514784989589), [Part 2](https://x.com/gkurttech/status/2136422260567314558), [Part 3](https://x.com/gkurttech/status/2137095387035128179) & [Part 4](https://x.com/gkurttech/status/2137453999968153607))
 - **[@the_luckforest](https://x.com/the_luckforest)**: [*25 UI details AI won't do by default*](https://x.com/the_luckforest/status/2136038606888481261)
 
 ---

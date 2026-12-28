@@ -2,7 +2,7 @@
 name: unslop-ui
 description: >-
   Refines user interfaces in two phases: strips AI-generated visual, copy, UX,
-  and layout slop (30 Unslop rules), then selectively refines clean UIs with
+  and layout slop (40 Unslop rules), then selectively refines clean UIs with
   optical precision and tactile micro-interactions (25 UI Craft details). Use
   when asked to unslop a UI, remove AI slop, make an interface look less
   AI-generated, audit or polish frontend components and screenshots, or build
@@ -15,7 +15,7 @@ compatibility: >-
   dependencies or network access.
 metadata:
   author: Joaquin Gonzalez
-  version: "1.1.0"
+  version: "1.2.0"
   tags: unslop ui-design ux-polish micro-interactions frontend-refactor design-craft ai-slop
 ---
 
@@ -51,8 +51,8 @@ Load only the reference files needed for the current task from `./references/`:
 
 | Reference File | Scope | When to Load |
 | :--- | :--- | :--- |
-| `./references/unslop-visual-and-copy.md` | **Phase 1A (17 rules):** Visual noise, color restraint, fewer borders, iconography, no sparkles, real photos, badges, plain copy, AI buzzwords, punctuation, authentic & consistent data | Always load for Phase 1 |
-| `./references/unslop-ux-and-stability.md` | **Phase 1B (13 rules):** Modals, clickable & hover-highlighted rows, one primary button, real app conventions, layout shift, skeletons, scrollbars, consistent page width, exact alignment, type scale, component reuse, deletion pass | Always load for Phase 1 |
+| `./references/unslop-visual-and-copy.md` | **Phase 1A (23 rules):** Visual noise, no grid backgrounds, color restraint, fewer borders, iconography, no sparkles or button arrows, real photos, badges, plain customer copy, AI buzzwords, specific errors, real step numbers, consistent & right-aligned data | Always load for Phase 1 |
+| `./references/unslop-ux-and-stability.md` | **Phase 1B (17 rules):** Modals, clickable & hover-highlighted rows, one primary button, no obvious toasts, real app conventions, layout shift, skeletons, no scroll fade-ins, scrollbars, consistent page width, exact alignment, matched corners, type scale, component reuse, cross-screen unity, deletion pass | Always load for Phase 1 |
 | `./references/craft-ergonomics-and-optics.md` | **Phase 2A (9 details):** Concentric corners, tabular numbers, safe triangles, hold-to-delete, instant tooltips, optimistic updates, toast stacks, avatar fan-out, swipe actions | Load in Phase 2 when matching components exist |
 | `./references/craft-motion-and-feedback.md` | **Phase 2B (16 details):** Origin-aware menus, shared-element expansion, modal staging, theme wipe, carousel depth, delete collapse, sliding tabs, staggered entrance, micro-feedback | Load in Phase 2 when adding transitions or feedback |
 
@@ -61,7 +61,7 @@ Load only the reference files needed for the current task from `./references/`:
 ## 3. The Two-Phase Pipeline
 
 ```text
-[1. Inspect Target] -> [2. Phase 1: UNSLOP (30 rules)] -> [3. Second Cut] -> [4. Phase 2: CRAFT (Selective)] -> [5. Verify]
+[1. Inspect Target] -> [2. Phase 1: UNSLOP (40 rules)] -> [3. Second Cut] -> [4. Phase 2: CRAFT (Selective)] -> [5. Verify]
   Read UI files or       Remove visual noise, fluff         "Critique it,      Apply only details matching      Check reduced-motion,
   screenshots.           copy, bad UX, layout shifts.       then delete more." existing components.             accessibility & diff.
 ```
@@ -70,13 +70,13 @@ Load only the reference files needed for the current task from `./references/`:
 - Read the relevant component files, stylesheets, and layout wrappers (or inspect provided screenshots).
 - Identify the screen archetype (dashboard, list, form/modal, checkout, settings, landing page) and the real components already present.
 
-### Step 2: Phase 1 (Unslop Pass, All 30 Rules)
+### Step 2: Phase 1 (Unslop Pass, All 40 Rules)
 Load `./references/unslop-visual-and-copy.md` and `./references/unslop-ux-and-stability.md`, then audit all four areas:
 
-1. **Visual noise and media:** Remove decorative colored left borders, unmotivated glows/gradients, rainbow decorative colors (use color only for meaning), nested box-inside-box borders, emojis used as UI icons, the sparkles (`✨`) icon, AI-drawn SVG/CSS fake photos, fake live dots on inactive items, marketing eyebrow pills, and badges on normal/expected rows.
-2. **Copy and data discipline:** Delete obvious helper text, replace clever/poetic AI copy with plain labels, strip AI buzzwords (*seamlessly*, *unlock*, *effortless*, *supercharge*, *elevate*, *cutting-edge*, *game-changing*), rename generic buttons (`Submit`, `OK`, `Confirm`) to specific verbs, remove unusual characters (`¶`, `§`, em-dashes, ornamental quotes/ellipses), delete invented vanity numbers (`10,000+`, `99.9%`, `10x`), and format all dates and numbers one consistent way.
-3. **UX, hierarchy, and stability:** Eliminate nested modals, make entire list rows clickable with clear hover/focus highlights, keep at most one primary button per view, align layouts with real app conventions (such as checkout total directly above the pay button), reserve media dimensions to prevent layout shift (CLS), replace multi-stage or mismatched loading states with one geometry-matched skeleton, fix layout-shifting scrollbars, keep sibling pages/tabs the same container width, and snap every heading, label, input, and button onto one exact alignment axis.
-4. **System consistency:** Collapse bloated font-size scales to 3 to 4 distinct sizes per view and unify inconsistent controls performing the same role (for example, all toggles instead of mixing toggles, checkboxes, selects, and segmented controls).
+1. **Visual noise and media:** Remove decorative colored left borders, unmotivated glows/gradients, decorative grid backgrounds, rainbow decorative colors (use color only for meaning), nested box-inside-box borders, emojis used as UI icons, the sparkles (`✨`) icon, decorative arrows (`→`) on buttons, AI-drawn SVG/CSS fake photos, fake live dots on inactive items, marketing eyebrow pills, and badges on normal/expected rows.
+2. **Copy and data discipline:** Delete obvious helper text, replace clever/poetic AI copy with plain labels, strip AI buzzwords (*seamlessly*, *unlock*, *effortless*, *supercharge*, *elevate*, *cutting-edge*, *game-changing*), replace internal/technical jargon with words customers know, rename generic buttons (`Submit`, `OK`, `Confirm`) to specific verbs, replace generic `"Oops! Something went wrong"` errors with exact causes and recovery actions, remove unusual characters (`¶`, `§`, em-dashes, ornamental quotes/ellipses), number only real sequential steps (not unordered feature lists), delete invented vanity numbers (`10,000+`, `99.9%`, `10x`), format all dates and numbers one consistent way, and right-align numeric columns so decimal points line up.
+3. **UX, hierarchy, and stability:** Eliminate nested modals, make entire list rows clickable with clear hover/focus highlights, keep at most one primary button per view, drop toast notifications for obvious inline state changes (like toggles), align layouts with real app conventions (such as checkout total directly above the pay button), reserve media dimensions to prevent layout shift (CLS), replace multi-stage or mismatched loading states with one geometry-matched skeleton, stop hiding scrolled sections behind scroll-triggered fade-ins, fix layout-shifting scrollbars, keep sibling pages/tabs the same container width, snap every heading, label, input, and button onto one exact alignment axis, and match nested corner radii evenly inside containers.
+4. **System consistency:** Collapse bloated font-size scales to 3 to 4 distinct sizes per view, unify inconsistent controls performing the same role (for example, all toggles instead of mixing toggles, checkboxes, selects, and segmented controls), and unify tokens, headers, rhythm, and button styles across sibling screens so the product feels like one app.
 
 ### Step 3: The Second Cut ("Critique it, then delete more")
 Before moving to Phase 2, review the cleaned UI again and strip remaining filler:
@@ -144,10 +144,10 @@ Keep audit and refactor summaries concise and concrete:
 - **Skipped intentionally:** [Brief note on details omitted for restraint or non-applicable components]
 
 ### Verification Checklist
-- [ ] Zero decorative slop (left borders, glows, rainbow colors, nested borders, emoji/sparkles icons, drawn fake photos, eyebrow pills, fake live dots)
-- [ ] Plain, specific copy and action-named buttons (no AI buzzwords, invented metrics, or unusual punctuation; one consistent date/number format)
-- [ ] Single primary button, clickable hover-highlighted rows, single matching skeleton, zero layout shift, clean scrollbar, consistent page width, exact alignment
-- [ ] Consistent component reuse and disciplined font-size scale
+- [ ] Zero decorative slop (left borders, glows, grid backgrounds, rainbow colors, nested borders, emoji/sparkles icons, arrows on buttons, drawn fake photos, eyebrow pills, fake live dots)
+- [ ] Plain customer copy, specific error messages, and action-named buttons (no AI buzzwords, jargon, invented metrics, fake step numbers, or unusual punctuation; consistent right-aligned numbers and dates)
+- [ ] Single primary button, clickable hover-highlighted rows, no obvious toasts, single matching skeleton, no scroll fade-ins, zero layout shift, clean scrollbar, consistent page width, exact alignment, matched nested corners
+- [ ] Consistent component reuse, unified cross-screen system, and disciplined font-size scale
 - [ ] Optical & craft details match existing components and respect `prefers-reduced-motion`
 ```
 

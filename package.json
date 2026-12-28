@@ -1,6 +1,6 @@
 {
   "name": "unslop-ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Two-phase UI refinement skill for AI agents: strip AI-generated visual & UX slop first, then apply optical precision and high-craft micro-interactions.",
   "type": "module",
   "scripts": {
