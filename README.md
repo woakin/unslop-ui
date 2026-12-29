@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![SKILL.md](https://img.shields.io/badge/standard-SKILL.md-blue)](https://agentskills.io)
-[![Version: 1.2.0](https://img.shields.io/badge/version-1.2.0-green.svg)](https://github.com/woakin/unslop-ui)
+[![Version: 1.3.0](https://img.shields.io/badge/version-1.3.0-green.svg)](https://github.com/woakin/unslop-ui)
 [![Agents](https://img.shields.io/badge/agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-purple.svg)](https://github.com/vercel-labs/skills)
 
 ```bash
@@ -13,111 +13,132 @@ Pure Markdown, zero dependencies, works offline across any frontend stack or scr
 
 ---
 
+## Before & After
+
+### 1. Landing Page (Visual Noise, Copy & Media)
+
+| Before (Typical AI Output) | After (`unslop-ui`) |
+| :---: | :---: |
+| ![Alder Cycles before unslop-ui](./assets/landing-before.png) | ![Alder Cycles after unslop-ui](./assets/landing-after.png) |
+
+**Removed:** purple/pink glows, grid background, eyebrow pill with fake live dot, buzzword headline (*"Seamlessly elevate..."*), two competing primary buttons with `→` arrows, invented `10,000+` / `99.9%` stats, fake SVG landscapes, colored left borders, `01/02/03` benefit numbers, and emojis/sparkles. **Applied:** one real photograph as visual anchor, concentric card corners, one primary button, plain specs, and a domain-specific palette and typeface.
+
+### 2. SaaS Dashboard (UX, Data & System Discipline)
+
+| Before (Typical AI Output) | After (`unslop-ui`) |
+| :---: | :---: |
+| ![Ledgerflow before unslop-ui](./assets/dashboard-before.png) | ![Ledgerflow after unslop-ui](./assets/dashboard-after.png) |
+
+**Removed:** emoji sidebar, glowing AI assistant card, oversized `Good morning, Maya!` greeting, colored-left-border KPI cards with fake `Live` dots, detached `Quick actions` box with competing primary buttons, nested value borders, `•`/`|` separators, badges on normal rows, mixed date/currency formats, tiny `View` links, and an overlapping `Success!` toast. **Applied:** actionable header (`5 invoices`), monochrome icons, one primary button, full clickable hover-highlighted rows, inline `Send reminder` next to the overdue row, exception-only badge, consistent dates, and right-aligned `tabular-nums` currency.
+
+---
+
 ## Why This Skill Exists
 
-AI-generated interfaces are immediately recognizable: purple gradients, colored left borders on every card, emojis masquerading as icons, fake pulsing live dots, eyebrow pills above headlines, invented `10,000+` metrics, generic `Submit` buttons, nested modals, and broken loading states.
+AI-generated interfaces are immediately recognizable: purple gradients, grid backgrounds, colored left borders on every card, emojis and sparkles masquerading as icons, fake pulsing live dots, eyebrow pills above headlines, invented `10,000+` metrics, generic `Submit` buttons, nested modals, and broken loading states.
 
 Worse, trying to fix generic UI by sprinkling animations on top only creates **animated slop**.
 
 **Unslop UI** enforces a strict **two-phase refinement pipeline**:
 
 ```text
-[Phase 1: UNSLOP (40 Rules)]   --->   [Second Cut]           --->   [Phase 2: CRAFT (25 Details)]
-Strip visual clichés, extra           "Critique it, then            Apply optical precision and
-copy, broken UX, layout shift.        delete more."                 tactile micro-interactions
-                                                                    only where components fit.
+[1. Red-Flag Sweep] -> [2. Phase 1: UNSLOP (40 Rules)] -> [3. Second Cut] -> [4. Phase 2: CRAFT (19 Details)] -> [5. Gate Check]
+Scan code/UI for       Remove slop outright (no           "Critique it,      Apply ergonomics and tactile        Verify a11y, reduced
+common AI tells.       half-measures).                    then delete more." micro-interactions where they fit.  motion & clean diff.
 ```
 
-1. **Phase 1 (Unslop: Subtract & Normalize):** Strip every AI cliché and structural flaw across 40 rules, then run a second deletion pass.
-2. **Phase 2 (Craft: Refine Selectively):** Only after the UI is clean, apply relevant optical precision (`concentric corners`, `tabular-nums`) and tactile interaction details (`safe triangle`, `hold to delete`, `origin-aware menus`, `optimistic updates`, `instant tooltips`) matched to real components, always respecting `prefers-reduced-motion`.
+1. **Red-Flag Sweep & Phase 1 (Unslop: Subtract & Normalize):** Scan for mechanical AI-slop tells (`border-l-4`, `bg-gradient-to-`, `animate-pulse`, `Sparkles`, buzzwords, `whileInView`, multiple primary buttons) and remove them outright across 40 deduplicated rules (including universal optical defaults like concentric corners and right-aligned `tabular-nums`), then run a second deletion pass (**The Second Cut**).
+2. **Phase 2 (Craft: Refine Selectively):** Only after the UI is clean, apply relevant interaction ergonomics (`safe triangle`, `hold to delete`, `optimistic updates`, `instant tooltips`) and spatial micro-feedback (`origin-aware menus`, `delete collapse`, `sliding tabs`, `checkmark draw`) matched to existing components, always respecting `prefers-reduced-motion`.
+
+### Built-In Execution Guardrails
+
+- **No half-measures:** Replaces glows with flat surfaces (not softer glows), buzzwords with plain nouns/verbs (not milder buzzwords), and removes badges on normal rows instead of turning them pastel.
+- **Safe refactoring scope:** Preserves documented brand palettes, fonts, and icon sets during refactors (Mode A); applies greenfield palette/font guardrails only on new builds (Mode B); never installs surprise packages or rewrites out-of-scope files.
+- **Clean diffs:** Removes unused icon imports and dead styles left behind after deletions, and runs existing typecheck, lint, or build checks when available.
 
 ---
 
 ## Two Working Modes
 
-- **Audit & Refactor (Default):** Point your agent at existing components, pages, CSS, or screenshots (e.g., *"Unslop `src/components/Checkout.tsx`"*). It strips slop first, deletes non-essential filler on a second pass, and applies matching craft details.
-- **Preventive Build Guardrails:** Invoke when creating a new UI from scratch (e.g., *"Build a settings page using unslop-ui"*). Phase 1 acts as hard negative constraints during drafting so slop never enters the codebase.
+- **Audit & Refactor (Default):** Point your agent at existing components, pages, CSS, or screenshots (e.g., *"Unslop `src/components/Checkout.tsx`"*). It strips slop first, deletes non-essential filler on a second pass, preserves your existing brand tokens, and applies matching craft details.
+- **Preventive Build Guardrails:** Invoke when creating a new UI from scratch (e.g., *"Build a settings page using unslop-ui"*). Phase 1 (including greenfield palette/font guardrails) acts as hard negative constraints during drafting so slop never enters the codebase.
 
 ---
 
-## What Is Inside (65 Rules & Craft Details)
+## What Is Inside (59 Deduplicated Rules & Craft Details)
 
 ### Phase 1: Unslop (40 Rules)
 
 **Visual Noise, Media & Copy** ([`references/unslop-visual-and-copy.md`](./references/unslop-visual-and-copy.md))
-1. No colored left borders
+1. Use color only for meaning (no decorative colored left borders or rainbow tiles)
 2. No glows or gradients
 3. No grid backgrounds
-4. Use color only for meaning
-5. Use fewer borders
-6. Emoji are not icons
-7. Never use the sparkles icon
-8. No arrows on buttons
-9. Don't draw your photos
-10. No fake live dots
-11. No eyebrow labels
-12. Badges are for exceptions
-13. Delete extra text
-14. Write plain copy
-15. Delete AI words (*seamlessly*, *unlock*, *effortless*, *supercharge*, *elevate*, *cutting-edge*)
-16. Use words customers know
-17. Buttons name the action
-18. Say what went wrong (never *"Oops! Something went wrong"*)
-19. Avoid unusual characters (`¶`, `§`, em-dashes, ornamental quotes/ellipses)
+4. Use fewer borders (no nested box-inside-box cages)
+5. No emojis or sparkles (`✨`) as icons
+6. No arrows (`→`) on buttons
+7. Don't draw your photos
+8. No fake live dots
+9. No eyebrow labels
+10. Badges are for exceptions
+11. Avoid the beige AI clone template *(new builds only)*
+12. Don't default to starter font and icons *(new builds only)*
+13. One strong visual anchor *(landing & event pages only)*
+14. Delete extra text and greetings
+15. Write plain customer copy (no poetic fluff, AI buzzwords, or internal jargon)
+16. Buttons name the action
+17. Say what went wrong (never *"Oops! Something went wrong"*)
+18. Avoid unusual characters (`¶`, `§`, em-dashes, ornamental quotes/ellipses)
+19. No separator characters (`•`, `|`, `/`)
 20. Number only real steps
 21. Don't invent numbers
-22. Write dates and numbers one way
-23. Line up your numbers (right-aligned columns)
+22. Format and align dates and numbers (one format, right-aligned, `tabular-nums`)
 
 **UX, Layout Stability & System Consistency** ([`references/unslop-ux-and-stability.md`](./references/unslop-ux-and-stability.md))
-24. Never nest modals
-25. Make the full row clickable
-26. Highlight rows on hover
-27. One primary button
-28. No toast for the obvious
-29. Study real apps
+23. Never nest modals
+24. Make full rows clickable and highlight on hover
+25. One primary button
+26. Put controls next to what they change
+27. No toast for the obvious
+28. Keep filters in the URL
+29. Follow expected placement conventions
 30. No layout shift (CLS)
 31. Use one skeleton (matching final geometry, no empty-state flashes)
 32. Stop fading everything in (no scroll-triggered fade-in delays)
 33. Fix your scrollbar (`scrollbar-gutter`, thin unobtrusive styling)
 34. Keep every page the same width
-35. Align everything exactly
-36. Match nested corners
-37. Use fewer font sizes (tight 3–4 size scale)
-38. Reuse components
-39. Make it feel like one app
-40. Critique it, then delete more
+35. Don't squeeze text
+36. Align everything exactly
+37. Group related things (distinct proximity spacing tiers)
+38. Match nested corners (`outer_radius = inner_radius + padding`)
+39. Use fewer font sizes (tight 3–4 size scale)
+40. Reuse components and tokens across screens
 
-### Phase 2: UI Craft (25 Details)
+*(Followed by **Step 3: The Second Cut**, "Critique it, then delete more", before entering Phase 2.)*
 
-**Ergonomics, Safety & Optical Precision** ([`references/craft-ergonomics-and-optics.md`](./references/craft-ergonomics-and-optics.md))
-1. Concentric corners (`outer_radius = inner_radius + padding`)
-2. Tabular numbers (`font-variant-numeric: tabular-nums`)
-3. Safe triangle (submenus)
-4. Hold to delete (`2s` fill, `0.2s` drain)
-5. Instant tooltips (delay once per toolbar group)
-6. Optimistic updates (update first, sync in background, rollback on error)
-7. Toast stack (collapse stack, expand on hover)
-8. Avatar fan-out (expand on hover with names)
-9. Swipe actions (hide repetitive per-row buttons)
+### Phase 2: UI Craft (19 Details)
+
+**Interaction Ergonomics & Safety** ([`references/craft-ergonomics-and-optics.md`](./references/craft-ergonomics-and-optics.md))
+1. Safe triangle (submenus)
+2. Hold to delete (`2s` fill, `0.2s` drain)
+3. Instant tooltips (delay once per toolbar group)
+4. Optimistic updates (update first, sync in background, rollback on error)
+5. Toast stack (collapse stack, expand on hover)
+6. Avatar fan-out (expand on hover with names)
+7. Swipe actions (hide repetitive per-row buttons)
 
 **Spatial Continuity & Micro-Feedback** ([`references/craft-motion-and-feedback.md`](./references/craft-motion-and-feedback.md))
-10. Origin-aware menus
-11. Expand the element (shared-element transition)
-12. Stage the focus (dim, blur, subtly shrink background behind modals)
-13. Dark mode wipe (circular reveal from toggle button)
-14. Carousel depth (scale & contrast highlight active card)
-15. Delete collapse (fade out, then smoothly close the gap)
-16. Sliding tabs (gliding active indicator)
-17. Staggered entrance (sequential reveal in reading order)
-18. Pulse to confirm (remote badge feedback)
-19. Blurred icon swap (copy -> checkmark)
-20. Rubber band scroll (overscroll boundary feedback)
-21. Rolling numbers (odometer direction of change)
-22. Text decode (sparingly for deliberate status reveals)
-23. Drag lift (elevate dragged row, siblings make room)
-24. Checkmark draw (spinner morphs into stroked checkmark)
-25. Error shake (horizontal shake + clear error state)
+8. Origin-aware menus
+9. Expand the element (shared-element transition)
+10. Stage the focus (dim, blur, subtly shrink background behind modals)
+11. Carousel depth (scale & contrast highlight active card)
+12. Delete collapse (fade out, then smoothly close the gap)
+13. Sliding tabs (gliding active indicator)
+14. Pulse to confirm (remote badge feedback)
+15. Blurred icon swap (copy -> checkmark)
+16. Rolling numbers (odometer direction of change)
+17. Drag lift (elevate dragged row, siblings make room)
+18. Checkmark draw (spinner morphs into stroked checkmark)
+19. Error shake (horizontal shake + clear error state)
 
 ---
 
@@ -155,6 +176,39 @@ git clone https://github.com/woakin/unslop-ui.git
 - *"Refactor our checkout modal using `unslop-ui`."*
 - *"Build a notifications settings screen following `unslop-ui` guardrails."*
 
+### Structured Audit Output
+
+Every audit or refactor produces a compact `Before -> After` report ordered by impact so you can review changes in seconds:
+
+```markdown
+## Unslop UI Review
+
+- **Target:** `src/components/InvoiceCard.tsx`
+- **Mode:** Audit Only
+- **Summary:** Four competing primary buttons, AI buzzword copy, and nested card borders obscure the actual invoice total and send action.
+
+### Phase 1: Unslop (Found, ordered by impact)
+
+| Where | Rule | Before -> After |
+| :--- | :--- | :--- |
+| `InvoiceCard.tsx:48` | One primary button (#25) | 4 solid black buttons -> 1 primary (`Send invoice`) + 3 subtle secondary |
+| `InvoiceCard.tsx:19` | Write plain customer copy (#15) | `"Seamlessly manage billing"` -> `"Invoice 2071"` |
+| `InvoiceCard.tsx:31` | Format and align numbers (#22) | Left-aligned `"$900"` / `"2310$"` -> Right-aligned `tabular-nums` `"$900.00"` / `"$2,310.00"` |
+
+### Second Cut (Recommended to Delete)
+- **KPI banner above line items** (`InvoiceCard.tsx:12`): Duplicates totals already shown at the bottom.
+
+### Phase 2: Craft (Suggested for Existing Components)
+- **Blurred icon swap** (`Copy invoice link`): Cross-fade copy icon to checkmark on click.
+- **Skipped:** Carousel depth, avatar fan-out, toast stack (no matching components).
+
+### Gate Check
+- **A11y & Motion:** `prefers-reduced-motion` fallback and keyboard focus verified.
+- **Build / Cleanup:** N/A (audit only).
+```
+
+In audit-only mode, the agent finishes by offering two clear choices: apply **Phase 1 + Second Cut only**, or apply **Phase 1 + Phase 2 Craft**.
+
 ---
 
 ## Repository Structure
@@ -165,6 +219,11 @@ unslop-ui/
 ├── README.md
 ├── LICENSE
 ├── package.json
+├── assets/
+│   ├── landing-before.png
+│   ├── landing-after.png
+│   ├── dashboard-before.png
+│   └── dashboard-after.png
 ├── references/
 │   ├── unslop-visual-and-copy.md
 │   ├── unslop-ux-and-stability.md
@@ -187,9 +246,9 @@ npm test
 
 ## Credits & Inspiration
 
-This skill synthesizes and structures visual UI design guidance originally demonstrated by:
+This skill synthesizes, deduplicates, and structures visual UI design guidance originally demonstrated by:
 
-- **[@gkurttech](https://x.com/gkurttech)**: *How to unslop your UI* ([Part 1](https://x.com/gkurttech/status/2136014514784989589), [Part 2](https://x.com/gkurttech/status/2136422260567314558), [Part 3](https://x.com/gkurttech/status/2137095387035128179) & [Part 4](https://x.com/gkurttech/status/2137453999968153607))
+- **[@gkurttech](https://x.com/gkurttech)**: *How to unslop your UI* ([Part 1](https://x.com/gkurttech/status/2136014514784989589), [Part 2](https://x.com/gkurttech/status/2136422260567314558), [Part 3](https://x.com/gkurttech/status/2137095387035128179), [Part 4](https://x.com/gkurttech/status/2137453999968153607) & [Part 5](https://x.com/gkurttech/status/2137800281685471526))
 - **[@the_luckforest](https://x.com/the_luckforest)**: [*25 UI details AI won't do by default*](https://x.com/the_luckforest/status/2136038606888481261)
 
 ---

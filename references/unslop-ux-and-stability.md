@@ -1,26 +1,32 @@
-# Phase 1B: UX, Layout Stability & System Consistency (17 Rules)
+# Phase 1B: UX, Layout Stability & System Consistency (18 Rules)
 
-Clean visuals fail if the underlying interaction structure, loading sequence, alignment, or cross-screen system is broken. Apply all 17 rules before entering Phase 2.
+Clean visuals fail if the underlying interaction structure, URL state, spacing, geometry, or cross-screen system is broken. Apply all 18 rules before running Step 3 (The Second Cut) and entering Phase 2.
 
 ---
 
-## Interaction Architecture (Rules 24–29)
+## Interaction Architecture (Rules 23–29)
 
-### 24. Never Nest Modals
+### 23. Never Nest Modals
 - **Slop pattern:** Opening a modal on top of another modal (e.g., *New event* -> *Add guests* -> *Create group* -> *Discard this group?*), creating stacked backdrops and trapped focus.
 - **Fix:** Keep modal depth to a maximum of **1**. Resolve sub-tasks inline inside the single modal using a combobox, inline autocomplete with removable chips, collapsible section, or step transition within the same container. If a flow genuinely needs multiple rich views, make it a dedicated page or drawer instead of stacked dialogs.
 
-### 25. Make the Full Row Clickable
-- **Slop pattern:** List items or cards where clicking the row does nothing and the user has to hunt for a tiny underlined `View` link on the far right.
-- **Fix:** Make the entire row the primary interactive target (`<a>`, `<button>`, or stretched-link pattern) with a clear hover/focus state across the whole row and a subtle trailing chevron (`>`) to signal navigation. Keep secondary actions accessible without breaking click semantics (avoid nesting `<button>` inside `<a>`).
+### 24. Make Full Rows Clickable and Highlight on Hover
+- **Slop pattern:** Interactive list or table rows where clicking the row does nothing (forcing users to hunt for a tiny underlined `View` link) or where hovering over a clickable row with a `>` chevron gives zero visual feedback.
+- **Fix:** Make the entire row the primary interactive target (`<a>`, `<button>`, or stretched-link pattern), show a subtle trailing chevron (`>`) to signal navigation, and apply an immediate hover and focus-within background highlight across the full row. Elevate secondary row actions above the stretched overlay without nesting `<button>` inside `<a>`.
 
 ```css
-/* Clean full-row click pattern without invalid nested interactive elements */
-.row {
+.interactive-row {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.interactive-row:hover,
+.interactive-row:focus-within {
+  background-color: rgba(0, 0, 0, 0.05);
 }
 .row-primary-link::after {
   content: "";
@@ -34,41 +40,32 @@ Clean visuals fail if the underlying interaction structure, loading sequence, al
 }
 ```
 
-### 26. Highlight Rows on Hover
-- **Slop pattern:** Interactive list or table rows (such as an appointments list with `>` chevrons) that give zero visual feedback when the pointer hovers over them, leaving users unsure whether a row is clickable or which row is targeted.
-- **Fix:** Apply a subtle, immediate hover and focus-visible background highlight across the full interactive row (for example, a light neutral surface tint with clean horizontal padding and subtle rounded corners, plus `cursor: pointer`).
-
-```css
-.interactive-row {
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 120ms ease-out;
-}
-.interactive-row:hover,
-.interactive-row:focus-within {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-```
-
-### 27. One Primary Button
+### 25. One Primary Button
 - **Slop pattern:** Styling multiple actions on the same screen or card as identical solid high-emphasis primary buttons (e.g., an invoice view where `Edit`, `Download`, `Duplicate`, and `Send invoice` are all solid black buttons competing equally for attention).
 - **Fix:** Allow **at most one** primary button per view or focal section for the single most important action (`Send invoice`). Demote all supporting actions (`Edit`, `Download`, `Duplicate`) to secondary, subtle-fill, or ghost button variants so visual hierarchy guides the user immediately.
 
-### 28. No Toast for the Obvious
+### 26. Put Controls Next to What They Change
+- **Slop pattern:** Grouping unrelated action buttons into a disconnected `Quick actions` box at the top of an account or settings screen (`Change plan`, `Replace card`, `Edit address`, `Add member`), detached from the `Plan`, `Payment`, `Billing address`, and `Members` rows below.
+- **Fix:** Delete the disconnected `Quick actions` box and place each button directly inline with the row it modifies (`Plan` -> `Change`, `Payment` -> `Replace`, `Billing address` -> `Edit`, `Members` -> `Add`). Proximity removes ambiguity and shortens button labels naturally.
+
+### 27. No Toast for the Obvious
 - **Slop pattern:** Firing green `Success! Setting updated successfully.` toast popups every time the user flips a toggle switch, checks a box, or performs an action whose result is already visible right where they clicked, piling banners on top of the UI.
 - **Fix:** Let direct manipulation controls communicate their own immediate state change without a toast. Reserve toasts for non-obvious, background, or reversible outcomes (such as a failed save/rollback, an undoable deletion, or a completed background export).
 
-### 29. Study Real Apps
-- **Slop pattern:** Invented, unnatural element placement that ignores established user expectations (for example, showing `Total $64.00` at the top of a checkout screen above address and payment inputs, leaving the `Place order` button detached at the bottom).
-- **Fix:** Anchor layout and information placement to proven real-world app conventions:
-  - **Checkout:** Place order summary / `Total` directly above the `Place order` button so users verify the final amount at the point of commitment.
-  - **Navigation:** Keep brand/back left, primary actions right, destructive actions separated from safe defaults.
-  - **Forms:** Group related fields naturally and align labels consistently above inputs.
-  - When unsure about a screen's layout, compare it mentally against 2–3 respected production apps in the same category rather than inventing a novel arrangement.
+### 28. Keep Filters in the URL
+- **Slop pattern:** Storing list filters, sort order, search queries, or active tabs (`Dogs allowed`, `Up to 10 km`) solely in ephemeral component state, so refreshing the page or sharing the link (`example.com/hikes`) wipes the user's selection.
+- **Fix:** Sync active filters, search terms, sort keys, and view tabs to URL search parameters (`example.com/hikes?dogs=yes&max=10km`) using router/History API state so reloads, bookmarks, browser back/forward, and shared links always restore the exact view.
+
+### 29. Follow Expected Placement Conventions
+- **Slop pattern:** Unnatural element placement that breaks established user expectations, such as showing `Total $64.00` at the top of a checkout screen above address and payment inputs while leaving `Place order` detached at the bottom.
+- **Fix:** Put key elements where users expect to act on them:
+  - **Checkout:** Place the order summary and `Total` directly above the `Place order` button so users verify the final amount at the point of commitment.
+  - **Headers and bars:** Keep brand or back navigation on the left, primary actions on the right, and destructive actions clearly separated from safe defaults.
+  - **Forms:** Group related fields logically, place labels consistently above inputs, and keep the primary submit button aligned with the form column.
 
 ---
 
-## Layout Stability & Alignment (Rules 30–36)
+## Layout Stability, Spacing & Geometry (Rules 30–38)
 
 ### 30. No Layout Shift
 - **Slop pattern:** Images, embeds, banners, or async badges load after first paint and push titles, prices, inputs, and buttons downward (Cumulative Layout Shift / CLS), causing misclicks.
@@ -83,7 +80,7 @@ Clean visuals fail if the underlying interaction structure, loading sequence, al
 
 ### 32. Stop Fading Everything In
 - **Slop pattern:** Wrapping every page section below the fold in scroll-triggered `opacity: 0 -> 1` reveal animations (`IntersectionObserver`, `whileInView`), so scrolling down flashes blank white voids while users wait for text and prices to fade in.
-- **Fix:** Render scrolled content immediately visible at full opacity. Content should already be painted the instant the user scrolls to it. Reserve subtle entrance transitions strictly for newly mounted interactive elements or initial above-the-fold modals, never as a scroll-gating delay.
+- **Fix:** Render scrolled content immediately visible at full opacity. Content should already be painted the instant the user scrolls to it. Reserve entrance transitions strictly for newly opened modals, drawers, or menus triggered by user action, never as a scroll-gating delay.
 
 ### 33. Fix Your Scrollbar
 - **Slop pattern:** Expanding a list or opening a long container triggers a thick default OS scrollbar with up/down arrows that shoves the entire container content left by 15–17px, breaking alignment.
@@ -117,34 +114,46 @@ Clean visuals fail if the underlying interaction structure, loading sequence, al
 - **Slop pattern:** Navigating across sibling pages or tabs (e.g., `Overview`, `Cards`, `Settings`) jumps between wildly different container widths, making headings, labels, and right-aligned values lurch horizontally on every tab switch.
 - **Fix:** Wrap sibling views and tab panels in a single shared page shell with a locked `max-width` and consistent horizontal padding (`padding-inline`) so the left and right content edges remain anchored across every view.
 
-### 35. Align Everything Exactly
+### 35. Don't Squeeze Text
+- **Slop pattern:** Pairing multi-word titles and descriptions on the left with wide controls on the right (such as a 3-option `Everyone | Friends | Only me` segmented control in a settings list), crushing the copy into cramped 3–4 line narrow columns.
+- **Fix:** Give text comfortable horizontal measure (1–2 lines) by choosing an appropriately compact control (e.g., a compact select dropdown `Friends ⌄`) or stacking the wide control below the label when horizontal space is tight.
+
+### 36. Align Everything Exactly
 - **Slop pattern:** Forms, cards, and stacked sections where the heading, field labels, input borders, and submit button sit at slightly different horizontal offsets or inconsistent widths (drifting by 2px–12px across sibling elements).
 - **Fix:** Snap every heading, label, input edge, divider, and action button onto a single shared alignment axis. Use full-width (`width: 100%`) inputs inside a unified form column and remove stray per-element left/right margins or mismatched padding so vertical guide lines run cleanly from top to bottom.
 
-### 36. Match Nested Corners
-- **Slop pattern:** Mixing clashing corner radii inside the same card or container (for example, a sharp-cornered image, a slightly rounded secondary button, and a full-pill primary button all sitting inside one heavily rounded card), leaving awkward, uneven gaps at the outer corners.
-- **Fix:** Harmonize every nested corner radius with its outer container using `inner_radius = max(0, outer_radius - padding)` (see Phase 2A *Concentric Corners* for the CSS custom-property pattern) and keep sibling buttons on the same radius scale so inner elements hug the card evenly.
+### 37. Group Related Things
+- **Slop pattern:** Applying identical uniform vertical gaps (`32px` everywhere) between section titles, field labels, inputs, sibling fields, separate sections, and the submit button, making labels float equidistant from the inputs above and below them.
+- **Fix:** Use deliberate spacing tiers based on the Law of Proximity:
+  - **Tight gap** (`6px–8px`) between a label and its own input.
+  - **Medium gap** (`20px–24px`) between sibling fields in the same group.
+  - **Generous gap** (`40px–60px`) between separate sections (`Traveler` vs `Passport`) and before the primary action button.
+
+### 38. Match Nested Corners (Concentric Radii)
+- **Slop pattern:** Giving a parent card and its nested child (image, inset panel, button) the exact same `border-radius`, or mixing clashing radii inside one card (a sharp-cornered image, slightly rounded secondary button, and full-pill primary button), creating awkward, uneven corner gaps.
+- **Fix:** Calculate concentric radii with `outer_radius = inner_radius + padding` (or `inner_radius = max(0, outer_radius - padding)`) and keep sibling controls on the same radius scale so inner edges hug the outer container evenly:
+
+```css
+.card {
+  --card-padding: 12px;
+  --inner-radius: 12px;
+  padding: var(--card-padding);
+  border-radius: calc(var(--inner-radius) + var(--card-padding));
+}
+.card-media,
+.card-button {
+  border-radius: var(--inner-radius);
+}
+```
 
 ---
 
-## System & Editing Discipline (Rules 37–40)
+## System Consistency (Rules 39–40)
 
-### 37. Use Fewer Font Sizes
+### 39. Use Fewer Font Sizes
 - **Slop pattern:** A single card or screen mixes 6–8 arbitrary font sizes (e.g., `66px`, `61px`, `47px`, `41px`, `34px`, `26px`, `22px`), destroying visual hierarchy and making the UI feel assembled by committee.
 - **Fix:** Constrain each component or screen to a tight, intentional scale of **3 to 4 distinct font sizes** (e.g., Title, Body/Primary Value, Secondary/Metadata). Create additional distinction with weight (`400` vs `500`/`600`) and color contrast (primary ink vs muted ink) instead of inventing more sizes.
 
-### 38. Reuse Components
-- **Slop pattern:** Representing the exact same interaction type with different controls on the same screen (e.g., a Notifications screen using a toggle switch for *Bookings*, a checkbox for *Cancellations*, a `Yes` dropdown for *Reviews*, and an `On / Off` segmented control for *Payouts*).
-- **Fix:** Pick one canonical component per interaction pattern and reuse it everywhere on the screen (e.g., four identical toggle switches for four binary notification settings). Consistency builds speed and trust.
-
-### 39. Make It Feel Like One App
-- **Slop pattern:** Sibling screens in the same product (e.g., `Classes`, `Bookings`, `My Profile`) looking like separate prototypes stitched together: different card border radii, mixed centered vs left-aligned headers, inconsistent heading sizes, mismatched row heights and divider rhythms, mixed `18:00` vs `6:00 PM` formats, and different button shapes, widths, and casing (`Book Class` pill vs `Add booking` rounded vs `Edit` square).
-- **Fix:** Share one set of layout, spacing, typography, radius, formatting, and button tokens across every screen. Sibling views should align on the same header baseline, row rhythm, casing convention (sentence case), and button geometry so the whole product feels designed by one hand.
-
-### 40. Critique It, Then Delete More
-- **Slop pattern:** Stopping after the first cleanup pass while the screen still carries filler elements AI loves to generate:
-  - Generic greeting banners (*"Welcome back, Sam. Here is what is happening today."*)
-  - Decorative KPI summary cards sitting above a simple list (*128 Bookings*, *94% Occupancy*, *4.8 Rating*)
-  - Premature filter pill bars (*All, Upcoming, Past, Canceled*) when the list is short or unfiltered
-  - Noisy per-row metadata (*"Booked 3 days ago on the website"*)
-- **Fix:** Run a mandatory second editing pass. Scrutinize every remaining element and ask: *"If I delete this, can the user still complete their job faster and with less friction?"* If yes, delete it. Leave only the screen title, the primary action, and the data that genuinely matters.
+### 40. Reuse Components and Tokens Across Screens
+- **Slop pattern:** Using different controls for the same interaction on one screen (toggle switch, checkbox, `Yes` dropdown, and `On / Off` segmented control for four notification settings), or shipping sibling screens (`Classes`, `Bookings`, `My Profile`) with mismatched card radii, centered vs left-aligned headers, inconsistent row heights, mixed `18:00` vs `6:00 PM` formats, and different button shapes and casing (`Book Class` pill vs `Add booking` rounded vs `Edit` square).
+- **Fix:** Pick one canonical component per interaction pattern and share one set of spacing, radius, header-alignment, casing (sentence case), and button tokens across every screen so the whole product feels built by one hand.
